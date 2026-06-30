@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 11% 4%;
+    --foreground: 40 23% 94%;
+    --card: 240 8% 11%;
+    --card-foreground: 40 23% 94%;
+    --popover: 240 8% 11%;
+    --popover-foreground: 40 23% 94%;
+    --primary: 40 40% 61%;
+    --primary-foreground: 240 11% 4%;
+    --secondary: 240 8% 11%;
+    --secondary-foreground: 40 23% 94%;
+    --muted: 240 8% 11%;
+    --muted-foreground: 25 9% 59%;
+    --accent: 40 40% 61%;
+    --accent-foreground: 240 11% 4%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 40 23% 94%;
+    --border: 240 5% 16%;
+    --input: 240 5% 16%;
+    --ring: 40 40% 61%;
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-euro-border-dark;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    @apply bg-euro-dark text-euro-cream font-body antialiased;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+
+  ::selection {
+    background: rgba(201, 169, 110, 0.3);
+    color: #f5f0e8;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply py-20 md:py-24 lg:py-32;
+  }
+
+  .content-max-width {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .label-text {
+    @apply text-xs font-body font-medium uppercase tracking-[0.2em] text-euro-gold;
+  }
+
+  .nav-link {
+    @apply text-xs font-body font-medium uppercase tracking-[0.1em] text-euro-gray transition-colors duration-300 hover:text-euro-gold;
+  }
+
+  .nav-link-active {
+    @apply text-euro-gold border-b-2 border-euro-gold pb-1;
+  }
+
+  .btn-primary {
+    @apply inline-block bg-euro-gold text-euro-dark px-8 py-3.5 text-xs font-body font-medium uppercase tracking-[0.1em] transition-all duration-300 hover:bg-euro-cream;
+  }
+
+  .input-dark {
+    @apply w-full bg-transparent border-b border-euro-border-dark text-euro-cream py-4 px-0 font-body text-base placeholder:text-euro-gray/50 focus:outline-none focus:border-euro-gold transition-colors duration-300;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer utilities {
+  .grayscale-hover {
+    filter: grayscale(100%);
+    opacity: 0.6;
+    transition: all 0.3s ease;
+  }
+
+  .grayscale-hover:hover {
+    filter: grayscale(0%);
+    opacity: 1;
+  }
+}
